@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#F6F0E4;--ink:#1B2A3A;--mut:#6B7280;--line:#D9D0BE;--ph:#D63A3A;--bn:#2F6FDB;--bsm:#D99A00;--bst:#7A1F3D;--pn:#7C4DDB;--ind:#8A8F98;--acc:#F2670D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:'Inter',sans-serif;color:var(--ink)}
+.card{width:1200px;height:1350px;background:var(--bg);padding:60px 64px 40px;display:flex;flex-direction:column;margin-bottom:24px;position:relative;overflow:hidden}
+.tt{font-family:'Bitstream Charter','DejaVu Serif',serif;font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-.01em}
+.tt em{font-style:normal;color:var(--acc)}
+.sub{font-size:25px;color:var(--mut);margin:18px 0 22px;line-height:1.35;max-width:1010px}
+.leg{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:22px;font-weight:600;margin-bottom:22px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.leg i{display:inline-block;width:20px;height:20px;border-radius:5px;margin-right:9px;vertical-align:-3px}
+.row{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:16px;margin-bottom:22px}
+.row .lb{font-size:27px;font-weight:700;text-align:right;line-height:1.1}
+.row .lb small{display:block;font-size:17px;font-weight:500;color:var(--mut);margin-top:3px}
+.bar{height:76px;border-radius:0 10px 10px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:16px;color:#fff;font-weight:900;font-size:30px;position:relative}
+.val{font-weight:900;font-size:30px}
+.tag{display:inline-block;background:#FFF1D6;border:1.5px solid var(--acc);color:#9A3B00;border-radius:8px;padding:6px 14px;font-size:20px;font-weight:700;line-height:1.25}
+.take{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:20px 26px;margin-top:auto}
+.take h4{font-size:19px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.take li{font-size:23px;line-height:1.35;margin-left:22px;margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;font-size:17px;color:var(--mut);margin-top:16px}
+.foot b{color:var(--ink)}
+.wf{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:6px 0 4px}
+.wf div{aspect-ratio:1.9;border-radius:10px}
+.wf div.m{outline:4px solid var(--ink);outline-offset:2px}
+.maj{position:relative;font-size:19px;font-weight:700;color:var(--acc);margin:6px 0 20px}
+
+#c1 .bar{height:60px}
+#c1 .row{margin-bottom:13px}
+#c1 .sub{margin:14px 0 18px}
+.sc{display:grid;grid-template-columns:330px 1fr 80px;align-items:center;gap:14px;margin-bottom:14px}
+.sc .lb{font-size:25px;font-weight:700;line-height:1.1}
+.sc .tr{position:relative;height:50px;background:#E8DEC8;border-radius:0 9px 9px 0}
+.sc .b{height:100%;border-radius:0 9px 9px 0}
+.sc .mk{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--ink);left:50%}
+.pr{display:grid;grid-template-columns:330px 1fr 120px;align-items:center;gap:14px;margin-bottom:13px}
+.pr .lb{font-size:25px;font-weight:800;line-height:1.1}
+.pr .lb small{display:block;font-size:15px;font-weight:500;color:var(--mut);margin-top:2px}
+.pr .tr{position:relative;height:50px;background:#E8DEC8;border-radius:0 9px 9px 0}
+.pr .tr div{height:100%;border-radius:0 9px 9px 0}
+.pr .tr .mk{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--ink);left:50%;height:auto}
+.pr .v{font-size:25px;font-weight:900}
+
+:root{--gps:#1F9D55;--dap:#D63A3A}
+.wf2{display:grid;grid-template-columns:repeat(14,1fr);gap:9px;margin:14px 0 18px}
+.wf2 div{aspect-ratio:1.25;border-radius:9px;background:#E2D8C2}
+.wf2 div.l{background:var(--gps)}
+.wf2 div.n{background:#E2D8C2;outline:3px solid var(--acc);outline-offset:-3px}
+.pr{margin-bottom:9px!important}.pr .tr{height:42px!important}#c3 .sub{margin:12px 0 14px!important}#c3 .leg{margin-bottom:14px!important}
+.pw{position:relative}.pw::after{content:'';position:absolute;left:641px;top:-6px;bottom:-6px;width:3px;background:var(--ink)}.pr .tr .mk{display:none!important}
+.big{display:flex;gap:18px;margin:14px 0 18px}
+.big>div{flex:1;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px 20px}
+.big b{display:block;font-family:'Bitstream Charter','DejaVu Serif',serif;font-size:66px;line-height:1}
+.big span{font-size:20px;color:var(--mut);font-weight:600}
+.hist{display:flex;align-items:flex-end;gap:6px;height:430px;margin:26px 0 8px;position:relative;border-bottom:3px solid var(--ink)}
+.hist i{flex:1;border-radius:6px 6px 0 0;display:block}
+.ax{display:flex;gap:6px;font-size:19px;font-weight:700;color:var(--mut)}
+.ax span{flex:1;text-align:center}
+</style></head><body><div class="card" id="c1">
+<div class="tt">29 kerusi siap,<br><em>sebelum undi pertama</em></div>
+<div class="sub">PRN Sarawak ke-13 · 82 DUN · hari mengundi 12 Disember 2026. GPS menang tanpa bertanding di 29 kerusi, rekod baharu (rekod lama: 19 kerusi, 1996).</div>
+<div class="leg"><span><i style="background:var(--gps)"></i>Menang tanpa bertanding (29)</span><span><i style="background:#fff;border:3px solid var(--acc)"></i>13 lagi untuk majoriti</span><span><i style="background:#E2D8C2"></i>Baki kerusi dipertandingkan</span></div>
+<div class="wf2"><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div class="n"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<div class="big"><div><b>29</b><span>kerusi GPS terkunci</span></div><div><b>13</b><span>lagi daripada 53 untuk majoriti (42)</span></div><div><b>26</b><span>daripada 53 untuk dua pertiga (55)</span></div></div>
+<div style="font-size:23px;line-height:1.4;margin-bottom:16px"><b>Siapa tak bertanding:</b> BN, PAS, Bersatu, Wawasan, PKR dan Amanah. Dari PH, hanya DAP turun, di 14 kerusi. Calon keseluruhan 168 orang berbanding 349 pada 2021.</div>
+<div class="take"><h4>Dapatan utama</h4><ul>
+<li>632,149 pengundi (30.7%) tidak perlu mengundi pada 12 Disember (SPR).</li>
+<li>Daripada 53 kerusi bertanding: 29 satu lawan satu, 15 tiga penjuru, 9 empat penjuru.</li>
+<li>PBDS 29 kerusi, PBK 17, DAP 14, bebas 22, PBM 3, Aspirasi 1.</li></ul></div>
+<div class="foot"><span>Sumber: SPR (melalui CNA, FMT, Berita Harian), 28 Nov 2026</span><b>sim-ge16.vercel.app/sarawak.html</b></div></div><div class="card" id="c2">
+<div class="tt">GPS jangka<br><em>75 daripada 82</em></div>
+<div class="sub">Simulasi 12,000 larian, bermula daripada keputusan 2021 dan senarai calon rasmi 2026. Jumlah kerusi GPS (termasuk 29 tanpa bertanding), 60 hingga 82 kerusi.</div>
+<div class="big"><div><b>75</b><span>median kerusi GPS</span></div><div><b>70–79</b><span>julat 90%</span></div><div><b>≈5</b><span>DAP (2021: 2 kerusi)</span></div></div>
+<div class="hist"><i style="height:0.1%;background:var(--gps)"></i><i style="height:0.1%;background:var(--gps)"></i><i style="height:0.1%;background:var(--gps)"></i><i style="height:0.5%;background:var(--gps)"></i><i style="height:0.5%;background:var(--gps)"></i><i style="height:0.8%;background:var(--gps)"></i><i style="height:1.7%;background:var(--gps)"></i><i style="height:3.0%;background:var(--gps)"></i><i style="height:5.1%;background:var(--gps)"></i><i style="height:11.7%;background:var(--gps)"></i><i style="height:19.5%;background:var(--gps)"></i><i style="height:36.1%;background:var(--gps)"></i><i style="height:59.1%;background:var(--gps)"></i><i style="height:77.0%;background:var(--gps)"></i><i style="height:99.0%;background:var(--gps)"></i><i style="height:100.0%;background:var(--gps);outline:4px solid var(--ink);outline-offset:2px"></i><i style="height:92.6%;background:var(--gps)"></i><i style="height:73.8%;background:var(--gps)"></i><i style="height:51.9%;background:var(--gps)"></i><i style="height:27.0%;background:var(--gps)"></i><i style="height:11.3%;background:var(--gps)"></i><i style="height:3.8%;background:var(--gps)"></i><i style="height:0.7%;background:var(--gps)"></i></div>
+<div class="ax"><span>60</span><span></span><span></span><span></span><span></span><span>65</span><span></span><span></span><span></span><span></span><span>70</span><span></span><span></span><span></span><span></span><span>75</span><span></span><span></span><span></span><span></span><span>80</span><span></span><span></span></div>
+<div style="font-size:20px;font-weight:700;color:var(--acc);margin:10px 0 14px">Kotak hitam = median 75. Tahun 2021: GPS menang 76. Majoriti mudah (42) dan dua pertiga (55) ada di luar graf, kerana semua larian jauh melepasinya.</div>
+<div class="take"><h4>Baca dengan teliti</h4><ul>
+<li>Peluang GPS dapat 42+ dan 55+: lebih 99%. Itu hampir pasti kerana 29 kerusi sudah terkunci.</li>
+<li>Bilangan tepat (75) bergantung pada andaian saya. Simulasi lain meletakkan median 66.</li>
+<li>Tiada tinjauan pendapat Sarawak, dan model belum diuji pada keputusan sebenar.</li></ul></div>
+<div class="foot"><span>Simulasi andaian, bukan ramalan rasmi.</span><b>sim-ge16.vercel.app/sarawak.html</b></div></div><div class="card" id="c3">
+<div class="tt">Kerusi yang<br><em>masih boleh bergoyang</em></div>
+<div class="sub">Peluang GPS menang, daripada 53 kerusi dipertandingkan. 42 kerusi lain berada 90% ke atas untuk GPS, jadi hanya 11 yang tersenarai. Garis hitam = 50%.</div>
+<div class="leg"><span><i style="background:var(--dap)"></i>Condong pembangkang</span><span><i style="background:var(--gps)"></i>Condong GPS</span></div>
+<div class="pw"><div class="pr"><div class="lb">Tanjong Batu<small>DAP · GPS menang 2021 dgn 23 undi</small></div><div class="tr"><div style="width:4.1%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">4%</div></div><div class="pr"><div class="lb">Pelawan<small>DAP, PBK · majoriti 2021: 100</small></div><div class="tr"><div style="width:8.2%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">8%</div></div><div class="pr"><div class="lb">Ngemah<small>PBDS, bebas · penyandang GPS kini bertanding bebas*</small></div><div class="tr"><div style="width:9.1%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">9%</div></div><div class="pr"><div class="lb">Padungan<small>DAP, PBK · DAP pegang</small></div><div class="tr"><div style="width:20.1%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">20%</div></div><div class="pr"><div class="lb">Pending<small>DAP, PBK · DAP pegang</small></div><div class="tr"><div style="width:28.7%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">29%</div></div><div class="pr"><div class="lb">Bawang Assan<small>DAP · PSB menang 2021</small></div><div class="tr"><div style="width:34.9%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">35%</div></div><div class="pr"><div class="lb">Bukit Assek<small>DAP, PBK, bebas · majoriti 2021: 874</small></div><div class="tr"><div style="width:39.5%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">40%</div></div><div class="pr"><div class="lb">Batang Ai<small>PBM · bebas 2,470 undi pada 2021*</small></div><div class="tr"><div style="width:46.0%;background:var(--dap)"></div><span class="mk"></span></div><div class="v">46%</div></div><div class="pr"><div class="lb">Kota Sentosa<small>DAP, PBK · Chong Chieng Jen bertanding</small></div><div class="tr"><div style="width:69.1%;background:var(--gps)"></div><span class="mk"></span></div><div class="v">69%</div></div><div class="pr"><div class="lb">Dudong<small>PBDS · Tiong King Sing (GPS)</small></div><div class="tr"><div style="width:71.8%;background:var(--gps)"></div><span class="mk"></span></div><div class="v">72%</div></div><div class="pr"><div class="lb">Pujut<small>DAP, PBK · majoriti 2021: 1,566</small></div><div class="tr"><div style="width:74.1%;background:var(--gps)"></div><span class="mk"></span></div><div class="v">74%</div></div>
+</div><div class="take" style="margin-top:12px"><h4>Dapatan utama</h4><ul>
+<li>Hampir semua kerusi tipis ialah kerusi bandar yang DAP bertanding.</li>
+<li>*Ngemah dan Batang Ai rendah kerana andaian khas calon bebas/PBM yang saya tetapkan sendiri.</li>
+<li>Peratusan ini bukan ramalan. Ubah andaian di halaman: kedudukan berubah.</li></ul></div>
+<div class="foot"><span>Simulasi andaian, bukan ramalan rasmi.</span><b>sim-ge16.vercel.app/sarawak.html</b></div></div></body></html>
