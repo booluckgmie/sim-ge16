@@ -552,6 +552,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
   <button class="snav-btn" id="snav-johor" onclick="mnavSwitch('johor')"><span class="snav-ico">🗳</span><span class="snav-lbl">Johor</span></button>
   <button class="snav-btn" id="snav-ns9" onclick="mnavSwitch('ns9')"><span class="snav-ico">🗳</span><span class="snav-lbl">Negeri Sembilan</span></button>
   <button class="snav-btn" id="snav-melaka" onclick="mnavSwitch('melaka')"><span class="snav-ico">🗳</span><span class="snav-lbl">Melaka</span></button>
+  <button class="snav-btn" id="snav-sarawak" onclick="mnavSwitch('sarawak')"><span class="snav-ico">🗳</span><span class="snav-lbl">Sarawak</span></button>
   <div class="snav-div"></div>
   <div class="snav-section">Info</div>
   <button class="snav-btn" id="snav-method" onclick="mnavSwitch('method')"><span class="snav-ico">📖</span><span class="snav-lbl">Methodology</span></button>
@@ -618,6 +619,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
   <button class="tn" onclick="switchTab('johor',this)"><span class="tn-ico">🗳</span>PRN Johor 2026</button>
   <button class="tn" onclick="switchTab('ns9',this)"><span class="tn-ico">🗳</span>PRN N9 2026</button>
   <button class="tn" onclick="switchTab('melaka',this)"><span class="tn-ico">🗳</span>PRN Melaka 2026</button>
+  <button class="tn" onclick="switchTab('sarawak',this)"><span class="tn-ico">🗳</span>PRN Sarawak 2026</button>
   <button class="tn" onclick="switchTab('method',this)"><span class="tn-ico">📖</span>Methodology</button>
 </nav>
 
@@ -1250,12 +1252,53 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
         <span class="prn-intel-arr">→</span>
       </a>
 
-      <!-- Sarawak PRN13 -->
+    </div>
+  </div>
+
+  <!-- TAB: SARAWAK -->
+  <div class="vp" id="tab-sarawak">
+    <div class="prn-wrap">
+
+      <div class="prn-banner" style="background:linear-gradient(135deg,rgba(22,163,74,.12),rgba(22,163,74,.03))">
+        <div class="prn-eye">Pilihanraya Negeri ke-13 · State Election Series</div>
+        <div class="prn-title">PRN Sarawak 2026</div>
+        <div class="prn-date">📅 Hari Mengundi: 12 Disember 2026 &nbsp;·&nbsp; 82 DUN seats</div>
+        <div class="prn-note">GPS menang 29 kerusi tanpa bertanding (rekod) &nbsp;·&nbsp; 53 dipertandingkan &nbsp;·&nbsp; Majoriti: 42 kerusi &nbsp;·&nbsp; Caretaker: GPS (Abang Johari Openg)</div>
+      </div>
+
+      <div class="sec-lbl" style="padding:.25rem 0 .5rem">Simulation (default assumptions)</div>
+      <div class="prn-prob-strip">
+        <div class="prn-prob">
+          <div class="prn-prob-n" style="color:var(--green)">&gt;99%</div>
+          <div class="prn-prob-lbl">P(GPS majority ≥42)</div>
+          <div class="prn-prob-sub">29 locked · needs 13 of 53</div>
+        </div>
+        <div class="prn-prob">
+          <div class="prn-prob-n" style="color:var(--green)">&gt;99%</div>
+          <div class="prn-prob-lbl">P(GPS two-thirds ≥55)</div>
+          <div class="prn-prob-sub">needs 26 of 53</div>
+        </div>
+        <div class="prn-prob">
+          <div class="prn-prob-n">75<span style="font-size:15px;font-weight:600;opacity:.45">/82</span></div>
+          <div class="prn-prob-lbl">GPS median seats</div>
+          <div class="prn-prob-sub">90% range 70–79 · 2021: 76</div>
+        </div>
+        <div class="prn-prob">
+          <div class="prn-prob-n" style="color:#EF4444">~5</div>
+          <div class="prn-prob-lbl">DAP expected seats</div>
+          <div class="prn-prob-sub">2021: 2</div>
+        </div>
+      </div>
+
+      <div style="background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:var(--r-sm);padding:.5rem .75rem;font-size:10px;color:var(--text2);margin:.75rem 0">
+        ⚠ <strong style="color:var(--amber)">Assumption-driven, not a forecast.</strong> Built from official 2021 results and the official 2026 candidate list; no Sarawak polling or per-box data. Vote-split weights and PSB/PH vote transfers are author estimates and the model has not been tested against a real result. Adjust every assumption on the full page. Live results appear there on polling day.
+      </div>
+
       <a href="sarawak.html" class="prn-intel-link" target="_blank" rel="noopener">
-        <span class="prn-intel-ico">🗳️</span>
+        <span class="prn-intel-ico">🔍</span>
         <span>
-          <span class="prn-intel-ttl">PRN Sarawak 12 Dis — seat simulation →</span>
-          <span class="prn-intel-sub">82 DUN · 29 GPS unopposed · 53 contested · Monte Carlo with adjustable assumptions</span>
+          <span class="prn-intel-ttl">Open Sarawak simulation &amp; live results →</span>
+          <span class="prn-intel-sub">82-seat table · 53 contested seats · adjustable assumptions · live results on 12 Dec</span>
         </span>
         <span class="prn-intel-arr">→</span>
       </a>
@@ -2034,6 +2077,7 @@ window.switchTab=function(id,el){
   if(id==='johor')renderPrnJohor();
   if(id==='ns9'){}
   if(id==='melaka'){}
+  if(id==='sarawak'){}
 };
 window.mnavSwitch=function(id){
   var matchEl=null;
@@ -2248,6 +2292,7 @@ clickPreset('trend');
       <button class="snav-btn" id="dsnav-johor" onclick="mnavSwitch('johor');closeNavDrawer()"><span class="snav-ico">🗳</span><span class="snav-lbl">Johor</span></button>
       <button class="snav-btn" id="dsnav-ns9" onclick="mnavSwitch('ns9');closeNavDrawer()"><span class="snav-ico">🗳</span><span class="snav-lbl">Negeri Sembilan</span></button>
       <button class="snav-btn" id="dsnav-melaka" onclick="mnavSwitch('melaka');closeNavDrawer()"><span class="snav-ico">🗳</span><span class="snav-lbl">Melaka</span></button>
+      <button class="snav-btn" id="dsnav-sarawak" onclick="mnavSwitch('sarawak');closeNavDrawer()"><span class="snav-ico">🗳</span><span class="snav-lbl">Sarawak</span></button>
       <div class="snav-div"></div>
       <div class="snav-section">Info</div>
       <button class="snav-btn" id="dsnav-method" onclick="mnavSwitch('method');closeNavDrawer()"><span class="snav-ico">📖</span><span class="snav-lbl">Methodology</span></button>
