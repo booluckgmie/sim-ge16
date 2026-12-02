@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>PRN Sarawak 2026 · Simulasi Kerusi</title>
+<meta name="description" content="Simulasi 82 kerusi DUN PRN Sarawak ke-13 · 12 Disember 2026 · 29 kerusi GPS tanpa bertanding, 53 kerusi dipertandingkan · Monte Carlo berasaskan keputusan 2021 dan senarai calon rasmi.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#020C1B;--surf:#081526;--surf2:#0C1E38;--border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.16);
+--text:#E3ECFA;--text2:#A5B4D0;--text3:#7488AB;--gps:#16A34A;--dap:#EF4444;--pbds:#F59E0B;--ind:#A78BFA;--gold:#FCD34D;--blue:#3B82F6;--r:12px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#93C5FD}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 18px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#041226,#020C1B)}
+.eye{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);font-weight:700}
+h1{font-size:clamp(26px,6vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:6px 0 8px}
+.sub{color:var(--text2);font-size:14px;max-width:760px}
+.cd{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cd div{background:var(--surf);border:1px solid var(--border2);border-radius:10px;padding:8px 12px;text-align:center;min-width:64px}
+.cd b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.cd span{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px}
+section{padding:26px 0;border-bottom:1px solid var(--border)}
+h2{font-size:18px;font-weight:800;margin-bottom:4px;letter-spacing:-.02em}
+.lead{color:var(--text2);font-size:13px;margin-bottom:14px;max-width:820px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px}
+.card .k{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+.card .v{font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.card .n{font-size:11px;color:var(--text3);margin-top:2px}
+.g{color:#4ADE80}.r{color:#F87171}.y{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.grid2>*{min-width:0}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+svg{display:block;width:100%;height:auto}
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px}
+.sl label b{color:#fff;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#3B82F6}
+.sl small{display:block;color:var(--text3);font-size:11px;margin-top:2px}
+button.rs{margin-top:8px;background:transparent;border:1px solid var(--border2);color:var(--text2);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tools button{background:var(--surf);border:1px solid var(--border2);color:var(--text2);border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer}
+.tools button.on{background:#1D4ED8;border-color:#3B82F6;color:#fff}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:12.5px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);background:var(--surf);position:sticky;top:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:#1b2b4a;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;margin:0 3px 2px 0;color:#fff}
+.t-GPS{background:#15803D}.t-DAP{background:#B91C1C}.t-PBDS{background:#B45309}.t-PBK{background:#6D28D9}.t-PBM{background:#0E7490}.t-Independent{background:#475569}.t-Aspirasi{background:#9D174D}
+.note{background:rgba(252,211,77,.08);border:1px solid rgba(252,211,77,.28);border-radius:var(--r);padding:12px 14px;font-size:12.5px;color:var(--text2)}
+.note b{color:var(--gold)}
+ul.l{margin-left:18px;color:var(--text2);font-size:13px}
+ul.l li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;background:var(--surf2);border:1px solid var(--border);border-radius:14px;padding:3px 9px;color:var(--text2)}
+footer{padding:24px 0 80px;color:var(--text3);font-size:12px}
+.home-fab{position:fixed;left:14px;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .95rem;border-radius:999px;background:rgba(8,21,38,.93);border:1px solid #1E3A5F;color:#E2E8F0;font:700 .78rem/1 'Segoe UI',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.home-fab:hover{border-color:#3B82F6;color:#fff}
+</style>
+</head>
+<body>
+<a class="home-fab" href="/" aria-label="Laman utama">🏠 Laman Utama</a>
+<header><div class="wrap">
+  <div class="eye">PRN Sarawak ke-13 · 82 DUN · Hari mengundi 12 Disember 2026</div>
+  <h1>Simulasi kerusi PRN Sarawak</h1>
+  <p class="sub">29 kerusi GPS menang tanpa bertanding. Baki 53 kerusi dipertandingkan. Simulasi Monte Carlo ini bermula daripada keputusan rasmi 2021 dan senarai calon rasmi 2026. Ia model andaian yang boleh diubah, <b>bukan tinjauan pendapat atau ramalan rasmi</b>.</p>
+  <div class="cd" id="cd"></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Keputusan simulasi</h2>
+  <p class="lead" id="lead"></p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="grid2">
+    <div class="panel">
+      <h2>Taburan jumlah kerusi GPS</h2>
+      <p class="lead" style="margin-bottom:6px">Berapa kerap setiap jumlah kerusi muncul dalam <span id="nn">12,000</span> larian. Garis: majoriti mudah (42) dan dua pertiga (55).</p>
+      <svg id="hist" viewBox="0 0 640 260" role="img" aria-label="Taburan jumlah kerusi GPS"></svg>
+    </div>
+    <div class="panel">
+      <h2>Andaian (boleh ubah)</h2>
+      <div class="sl"><label>Ayunan undi GPS <b id="v-sw">0 mata</b></label><input type="range" id="sw" min="-15" max="10" step="1" value="0"><small>Tambah/tolak mata peratus pada undi GPS di semua kerusi. 0 = sama seperti 2021.</small></div>
+      <div class="sl"><label>Undi PSB 2021 beralih ke GPS <b id="v-lp">25%</b></label><input type="range" id="lp" min="0" max="60" step="5" value="25"><small>PSB tidak bertanding. Bakinya dianggap beralih ke pembangkang atau tidak mengundi.</small></div>
+      <div class="sl"><label>Pengundi PSB ikut penyandang yang masuk GPS <b id="v-fo">60%</b></label><input type="range" id="fo" min="0" max="100" step="10" value="60"><small>Hanya Batu Lintang dan Ba’kelalan (Engkilili tanpa bertanding).</small></div>
+      <div class="sl"><label>Undi PH 2021 ke GPS (kerusi tanpa DAP) <b id="v-lh">20%</b></label><input type="range" id="lh" min="0" max="60" step="5" value="20"><small>PKR dan Amanah tidak bertanding.</small></div>
+      <div class="sl"><label>Hingar setiap kerusi <b id="v-ss">6 mata</b></label><input type="range" id="ss" min="2" max="12" step="1" value="6"><small>Ketidakpastian khusus kerusi (calon, jentera, peratusan keluar).</small></div>
+      <button class="rs" id="rs">Set semula andaian</button>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Kerusi yang dipertandingkan</h2>
+  <p class="lead">53 kerusi. Kebarangkalian GPS menang ialah bahagian larian simulasi yang GPS menang kerusi itu.</p>
+  <div class="tools" id="tools">
+    <button data-f="all" class="on">Semua (53)</button>
+    <button data-f="dap">Ada DAP (14)</button>
+    <button data-f="close">GPS di bawah 90%</button>
+    <button data-f="21">Pembangkang menang 2021</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Kerusi</th><th>2021</th><th>Calon 2026</th><th>GPS menang</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>29 kerusi GPS menang tanpa bertanding</h2>
+  <p class="lead">Dikira tetap dalam simulasi. Ini 30.7% pengundi (632,149 orang) yang tidak perlu mengundi pada 12 Disember (SPR).</p>
+  <div class="chips" id="un"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cara model berfungsi dan batasnya</h2>
+  <div class="grid2">
+    <div class="panel">
+      <ul class="l">
+        <li><b>Titik mula:</b> undi setiap parti dalam setiap kerusi PRN 2021 (SPR, melalui pilihanraya.my). Kerusi bergabung dengan GPS = undi GPS 2021 ditambah sebahagian undi PSB dan PH mengikut peluncur di atas.</li>
+        <li><b>Persaingan 2026:</b> senarai calon rasmi 168 orang (GPS 82, PBDS 29, 22 bebas, PBK 17, DAP 14, PBM 3, Aspirasi 1). Undi pembangkang dibahagi antara calon mengikut pemberat: DAP 1.2, PBDS 0.9, PBM 0.5, PBK 0.35, bebas 0.25, Aspirasi 0.15. Pemberat ini <b>andaian saya</b>, bukan diukur daripada data.</li>
+        <li><b>Hingar:</b> ayunan sama rata seluruh negeri (sisihan piawai 4 mata) ditambah hingar kerusi (peluncur), dijalankan 12,000 kali dengan benih tetap.</li>
+        <li><b>Kes khas:</b> Ngemah (penyandang GPS 2021 bertanding bebas, undi GPS dipecah) dan Batang Ai (bebas yang mendapat 2,470 undi pada 2021 kini bertanding atas PBM, diberi pemberat 2.0).</li>
+      </ul>
+    </div>
+    <div class="note">
+      <b>Perkara yang perlu diketahui</b><br>
+      • Tiada data tinjauan pendapat Sarawak dan tiada data undi per-peti dalam model ini. Peratusan keluar mengundi tidak dimodelkan secara berasingan.<br>
+      • Model ini <b>belum pernah diuji</b> pada keputusan sebenar. Model Melaka disemak selepas keputusan dan hasilnya menunjukkan kaedah ini boleh tersasar; baca jadual ketepatan di <a href="melaka.html">halaman Melaka</a>.<br>
+      • Angka seperti “99.96% dua pertiga” daripada simulasi lain bergantung sepenuhnya pada andaian kebarangkalian kerusi yang tidak diketahui. Ubah peluncur: jumlah kerusi GPS berubah, tetapi kedudukan majoriti mudah hampir tidak berubah kerana 29 kerusi sudah terkunci.<br>
+      • Selepas 12 Disember keputusan sebenar akan dibandingkan dengan simulasi ini di halaman ini.
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Sumber data: keputusan PRN Sarawak 2021 (SPR, melalui pilihanraya.my); senarai calon dan kerusi tanpa bertanding 2026 (SPR, melalui Free Malaysia Today, CNA, Berita Harian, 28 November 2026). Simulasi ini dijana untuk tujuan analisis dan bukan nasihat.
+</div></footer>
+
+<script>
+// Sarawak PRN13 seat-level Monte-Carlo (client-side, transparent assumptions)
+var W={DAP:1.2,PBDS:0.9,PBK:0.35,PBM:0.5,Aspirasi:0.15,Independent:0.25};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){var u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function seatBase(s,P){ // GPS-bloc expected share before noise
+  var g=s.g, psbF=s.defect?P.follow:P.leakPSB;
+  g+=s.psb*psbF; 
+  var hasDAP=s.opp.some(function(o){return o[1]==='DAP'});
+  if(!hasDAP) g+=s.ph*P.leakPH;
+  if(s.rebel) g-=s.g*s.rebel;
+  return g;
+}
+function oppShares(s,gps){
+  var pool=100-gps, ws=s.opp.map(function(o){var w=W[o[1]]||0.25; if(s.ow&&s.ow[o[0]])w=s.ow[o[0]]; return w;});
+  var tw=ws.reduce(function(a,b){return a+b},0);
+  var sh=ws.map(function(w){return pool*w/tw});
+  if(s.rebel){ // rebel incumbent adds bloc share to independent
+    var i=s.opp.findIndex(function(o){return o[0]===s.rebelName}); 
+    if(i>=0) sh[i]+=s.g*s.rebel*0.85; // 15% lost to abstention
+  }
+  return sh;
+}
+function run(seats,P,N,seed){
+  var r=mulberry(seed||20261212), contested=seats.filter(function(s){return s.opp.length}), unopp=seats.length-contested.length;
+  var hist=new Array(83).fill(0), sum=0, seatWin=contested.map(function(){return 0}), dapSum=0, maj=0,two3=0,ge60=0,ge65=0, tot=[];
+  var base=contested.map(function(s){return seatBase(s,P)});
+  for(var k=0;k<N;k++){
+    var G=P.swing+gauss(r)*P.sdG, w=unopp, dap=0;
+    for(var i=0;i<contested.length;i++){
+      var s=contested[i], gps=Math.max(3,Math.min(97,base[i]+G+gauss(r)*P.sdS));
+      var o=oppShares(s,gps), mx=Math.max.apply(null,o);
+      if(gps>mx){w++;seatWin[i]++}
+      else{var j=o.indexOf(mx); if(s.opp[j][1]==='DAP')dap++;}
+    }
+    hist[w]++; sum+=w; tot.push(w); dapSum+=dap;
+    if(w>=42)maj++; if(w>=55)two3++; if(w>=60)ge60++; if(w>=65)ge65++;
+  }
+  tot.sort(function(a,b){return a-b});
+  return {N:N,mean:sum/N,median:tot[N>>1],p5:tot[Math.floor(N*.05)],p95:tot[Math.floor(N*.95)],pMaj:maj/N,pTwo3:two3/N,p60:ge60/N,p65:ge65/N,hist:hist,
+    seatP:contested.map(function(s,i){return {n:s.n,p:seatWin[i]/N}}),dapMean:dapSum/N,unopp:unopp,contested:contested.length};
+}
+
+
+var SEATS=[{"n":1,"name":"Opar","w21":"GPS","maj":1689,"total21":7818,"g":46.8,"psb":25.2,"ph":4.2,"pbk":19.0,"oth":4.8,"gps":"Billy Sujang","opp":[["Lim Nee Kon","DAP"],["Bayang Teron","PBDS"],["Jileng Kion","Aspirasi"]]},{"n":2,"name":"Tasik Biru","w21":"GPS","maj":4212,"total21":11778,"g":53.7,"psb":16.8,"ph":11.5,"pbk":17.9,"oth":0.0,"gps":"Henry Harry Jinep","opp":[["Jani Unggu @ Daniel Jani","PBDS"]]},{"n":3,"name":"Tanjong Datu","w21":"GPS","maj":4502,"total21":6830,"g":79.4,"psb":13.5,"ph":0,"pbk":3.3,"oth":3.8,"gps":"Azizul Annuar Adenan","opp":[]},{"n":4,"name":"Pantai Damai","w21":"GPS","maj":8381,"total21":13016,"g":82.2,"psb":17.8,"ph":0,"pbk":0,"oth":-0.0,"gps":"Dr Abdul Rahman Junaidi","opp":[]},{"n":5,"name":"Demak Laut","w21":"GPS","maj":6399,"total21":9765,"g":78.2,"psb":12.7,"ph":2.2,"pbk":0,"oth":7.0,"gps":"Dr Hazland Abang Hipni","opp":[]},{"n":6,"name":"Tupong","w21":"GPS","maj":11209,"total21":14723,"g":85.2,"psb":0,"ph":9.1,"pbk":5.7,"oth":0.1,"gps":"Fazzrudin Abdul Rahman","opp":[]},{"n":7,"name":"Samariang","w21":"GPS","maj":10283,"total21":12961,"g":87.6,"psb":0,"ph":8.3,"pbk":0,"oth":4.1,"gps":"Sharifah Hasidah Sayeed Aman Ghazali","opp":[]},{"n":8,"name":"Satok","w21":"GPS","maj":6033,"total21":8362,"g":83.6,"psb":0,"ph":11.5,"pbk":5.0,"oth":-0.0,"gps":"Ibrahim Baki","opp":[]},{"n":9,"name":"Padungan","w21":"PH","maj":1198,"total21":9298,"g":37.5,"psb":0,"ph":50.4,"pbk":10.0,"oth":2.1,"gps":"Nicholas Wung","opp":[["Michael Kong","DAP"],["Chhan Chen Kiat","PBK"]]},{"n":10,"name":"Pending","w21":"PH","maj":540,"total21":12873,"g":36.1,"psb":14.4,"ph":40.3,"pbk":7.6,"oth":1.6,"gps":"Wee Hong Seng","opp":[["Violet Yong","DAP"],["Tiong Ing Neng","PBK"]]},{"n":11,"name":"Batu Lintang","w21":"PSB","maj":93,"total21":12312,"g":35.1,"psb":35.9,"ph":14.8,"pbk":12.8,"oth":1.4,"gps":"See Chee How","opp":[["Dr Kelvin Yii","DAP"],["Voon Lee Shan","PBK"],["Peter John Jaban","Independent"]],"defect":true},{"n":12,"name":"Kota Sentosa","w21":"GPS","maj":1683,"total21":13502,"g":43.0,"psb":17.2,"ph":30.5,"pbk":7.5,"oth":1.7,"gps":"Wilfred Yap","opp":[["Chong Chieng Jen","DAP"],["Lue Cheng Hing","PBK"]]},{"n":13,"name":"Batu Kitang","w21":"GPS","maj":4163,"total21":10931,"g":57.7,"psb":16.6,"ph":19.6,"pbk":6.2,"oth":-0.1,"gps":"Lo Khere Chiang","opp":[["Jordan Soo","DAP"]]},{"n":14,"name":"Batu Kawah","w21":"GPS","maj":5393,"total21":11150,"g":70.2,"psb":0,"ph":21.8,"pbk":6.8,"oth":1.2,"gps":"Dr Sim Kui Hian","opp":[["Sim Kiat Leng","DAP"]]},{"n":15,"name":"Asajaya","w21":"GPS","maj":4531,"total21":9114,"g":70.0,"psb":20.3,"ph":7.9,"pbk":1.7,"oth":0.1,"gps":"Abdul Karim Rahman Hamzah","opp":[]},{"n":16,"name":"Muara Tuang","w21":"GPS","maj":6237,"total21":13263,"g":63.6,"psb":13.9,"ph":1.8,"pbk":1.4,"oth":19.3,"gps":"Dayang Nurfizawati Abang Abdul Karim","opp":[]},{"n":17,"name":"Stakan","w21":"GPS","maj":5807,"total21":10833,"g":72.5,"psb":18.9,"ph":4.8,"pbk":3.8,"oth":-0.1,"gps":"Hamzah Brahim","opp":[["Atet Dego","PBK"]]},{"n":18,"name":"Serembu","w21":"GPS","maj":1650,"total21":7050,"g":57.7,"psb":34.3,"ph":3.1,"pbk":3.6,"oth":1.3,"gps":"Miro Simuh","opp":[["Bego Sepop","PBDS"],["Michael Thomas Ason","PBK"]]},{"n":19,"name":"Mambong","w21":"GPS","maj":3071,"total21":11279,"g":52.0,"psb":24.8,"ph":13.4,"pbk":8.5,"oth":1.3,"gps":"Dr Jerip Susil","opp":[["Sanjan Daik","PBDS"],["Diog Dios","PBM"],["Rangen Jamang","PBK"]]},{"n":20,"name":"Tarat","w21":"GPS","maj":5008,"total21":10779,"g":60.3,"psb":13.8,"ph":13.4,"pbk":11.0,"oth":1.5,"gps":"Roland Sagah Wee Inn","opp":[["Lebanon Ero","PBDS"]]},{"n":21,"name":"Tebedu","w21":"GPS","maj":3273,"total21":8223,"g":61.8,"psb":22.0,"ph":7.4,"pbk":7.5,"oth":1.3,"gps":"Simon Sinang Bada","opp":[["Kembi Rigong","PBDS"],["Anselm Diye","PBK"],["Roland Bangu","Independent"]]},{"n":22,"name":"Kedup","w21":"GPS","maj":3566,"total21":8180,"g":63.3,"psb":19.7,"ph":7.8,"pbk":9.1,"oth":0.1,"gps":"Martin Ben","opp":[["Vincent Amis","PBDS"],["Stephen Morgan Sungan","PBK"]]},{"n":23,"name":"Bukit Semuja","w21":"GPS","maj":4705,"total21":8720,"g":70.1,"psb":16.1,"ph":8.9,"pbk":4.9,"oth":-0.1,"gps":"John Ilus","opp":[["Joannes Ruba","PBDS"],["Dominic Dado Sagin","PBK"]]},{"n":24,"name":"Sadong Jaya","w21":"GPS","maj":3877,"total21":5220,"g":83.0,"psb":8.7,"ph":6.1,"pbk":2.2,"oth":-0.0,"gps":"Aidel Lariwoo","opp":[]},{"n":25,"name":"Simunjan","w21":"GPS","maj":3351,"total21":5858,"g":73.0,"psb":15.8,"ph":8.8,"pbk":2.3,"oth":0.0,"gps":"Yussuf Chik","opp":[]},{"n":26,"name":"Gedong","w21":"GPS","maj":3607,"total21":5263,"g":81.9,"psb":13.4,"ph":1.8,"pbk":3.0,"oth":-0.0,"gps":"Abang Johari Openg","opp":[]},{"n":27,"name":"Sebuyau","w21":"GPS","maj":4134,"total21":6226,"g":79.3,"psb":0,"ph":12.9,"pbk":7.8,"oth":-0.0,"gps":"Julaihi Narawi","opp":[]},{"n":28,"name":"Lingga","w21":"GPS","maj":2273,"total21":6368,"g":58.1,"psb":22.4,"ph":2.0,"pbk":2.2,"oth":15.3,"gps":"Dayang Noorazah Awang Sohor","opp":[]},{"n":29,"name":"Beting Maro","w21":"GPS","maj":1711,"total21":7304,"g":51.6,"psb":0,"ph":10.5,"pbk":1.0,"oth":36.9,"gps":"Awang Nashfarini Awang Sarbini","opp":[]},{"n":30,"name":"Balai Ringin","w21":"GPS","maj":1285,"total21":8539,"g":56.4,"psb":41.4,"ph":0,"pbk":2.3,"oth":-0.0,"gps":"Snowdan Lawan","opp":[["Petrus Simon Awan","PBDS"]]},{"n":31,"name":"Bukit Begunan","w21":"GPS","maj":1402,"total21":6906,"g":58.7,"psb":38.4,"ph":0,"pbk":1.2,"oth":1.7,"gps":"Mong Dagang","opp":[["Jimmy Uding","PBDS"],["Melintang Abdullah","Independent"]]},{"n":32,"name":"Simanggang","w21":"GPS","maj":175,"total21":8086,"g":48.9,"psb":46.7,"ph":2.6,"pbk":1.7,"oth":0.1,"gps":"Leonard Libau Anol","opp":[["Peli Aron","PBK"],["Wilson Entabang","Independent"]]},{"n":33,"name":"Engkilili","w21":"PSB","maj":1191,"total21":7462,"g":27.5,"psb":43.5,"ph":0,"pbk":2.0,"oth":26.9,"gps":"Johnical Rayong Ngipa","opp":[],"defect":true},{"n":34,"name":"Batang Ai","w21":"GPS","maj":738,"total21":7193,"g":44.6,"psb":19.0,"ph":0,"pbk":2.1,"oth":34.3,"gps":"Malcolm Mussen Lamoh","opp":[["John Linang Mereejon","PBM"]],"ow":{"John Linang Mereejon":2.0}},{"n":35,"name":"Saribas","w21":"GPS","maj":3236,"total21":7844,"g":65.5,"psb":8.5,"ph":24.2,"pbk":0.9,"oth":0.8,"gps":"Razi Sitam","opp":[]},{"n":36,"name":"Layar","w21":"GPS","maj":2039,"total21":5739,"g":67.8,"psb":32.3,"ph":0,"pbk":0,"oth":-0.1,"gps":"Gerald Rentap Jabu","opp":[]},{"n":37,"name":"Bukit Saban","w21":"GPS","maj":3988,"total21":6897,"g":77.9,"psb":20.1,"ph":2.0,"pbk":0,"oth":0.0,"gps":"Douglas Uggah Embas","opp":[]},{"n":38,"name":"Kalaka","w21":"GPS","maj":2868,"total21":5377,"g":72.4,"psb":19.1,"ph":0,"pbk":8.5,"oth":0.0,"gps":"Mohamad Duri","opp":[["Thomas Buan","PBDS"]]},{"n":39,"name":"Krian","w21":"GPS","maj":932,"total21":8890,"g":43.7,"psb":33.2,"ph":0,"pbk":3.2,"oth":19.9,"gps":"Friday Belik","opp":[["John Antau Linggang","PBDS"],["Empati Ningkan","Independent"],["Edmund Uda Maleng","Independent"]]},{"n":40,"name":"Kabong","w21":"GPS","maj":2763,"total21":7116,"g":67.3,"psb":28.5,"ph":1.3,"pbk":2.9,"oth":0.0,"gps":"Nor Fazwi Salleh","opp":[["Belitang Abeng","PBDS"]]},{"n":41,"name":"Kuala Rajang","w21":"GPS","maj":3325,"total21":7483,"g":70.4,"psb":0,"ph":0,"pbk":1.5,"oth":28.1,"gps":"Len Talif Salleh","opp":[]},{"n":42,"name":"Semop","w21":"GPS","maj":3158,"total21":6715,"g":64.6,"psb":17.6,"ph":4.0,"pbk":1.8,"oth":12.0,"gps":"Abdullah Saidol","opp":[]},{"n":43,"name":"Daro","w21":"GPS","maj":5112,"total21":5705,"g":93.2,"psb":0,"ph":0,"pbk":3.2,"oth":3.6,"gps":"Safiee Ahmad","opp":[]},{"n":44,"name":"Jemoreng","w21":"GPS","maj":5012,"total21":6478,"g":86.8,"psb":0,"ph":3.8,"pbk":0,"oth":9.4,"gps":"Juanda Jaya","opp":[["Abdul Razak Siong","Independent"],["Arshad Mostapa","Independent"]]},{"n":45,"name":"Repok","w21":"GPS","maj":7308,"total21":13713,"g":73.2,"psb":0,"ph":19.9,"pbk":5.4,"oth":1.5,"gps":"Huang Tiong Sii","opp":[]},{"n":46,"name":"Meradong","w21":"GPS","maj":3362,"total21":11730,"g":58.2,"psb":29.5,"ph":6.9,"pbk":5.3,"oth":0.1,"gps":"Ding Kuong Hiing","opp":[["Roderick Wong","DAP"]]},{"n":47,"name":"Pakan","w21":"GPS","maj":714,"total21":7951,"g":41.1,"psb":18.7,"ph":0,"pbk":1.7,"oth":38.6,"gps":"William Mawan Ikom","opp":[["Bruce Yee","Independent"],["Tedong Chakaw","Independent"]]},{"n":48,"name":"Meluan","w21":"GPS","maj":822,"total21":9904,"g":53.2,"psb":44.9,"ph":0,"pbk":1.9,"oth":0.0,"gps":"Rolland Duat Jubin","opp":[["Aren Sempurai","Independent"]]},{"n":49,"name":"Ngemah","w21":"GPS","maj":261,"total21":6911,"g":46.2,"psb":42.4,"ph":3.7,"pbk":2.4,"oth":5.2,"gps":"Alexander Donald","opp":[["Tedwin Beti","PBDS"],["Anyi Jana","Independent"]],"rebel":0.5,"rebelName":"Anyi Jana"},{"n":50,"name":"Machan","w21":"GPS","maj":2089,"total21":7737,"g":53.7,"psb":26.7,"ph":16.4,"pbk":2.6,"oth":0.6,"gps":"Allan Siden Gramong","opp":[["Satia Brain","PBDS"]]},{"n":51,"name":"Bukit Assek","w21":"GPS","maj":874,"total21":13421,"g":34.9,"psb":13.3,"ph":28.4,"pbk":19.4,"oth":4.0,"gps":"Joseph Chieng","opp":[["Stanley Chiew","DAP"],["Stella Yii","PBK"],["Thomas Kiew","Independent"]]},{"n":52,"name":"Dudong","w21":"GPS","maj":5806,"total21":19979,"g":47.0,"psb":17.9,"ph":13.6,"pbk":8.9,"oth":12.5,"gps":"Tiong King Sing","opp":[["Stanley Pua Api","PBDS"]]},{"n":53,"name":"Bawang Assan","w21":"PSB","maj":913,"total21":13778,"g":36.6,"psb":43.2,"ph":8.5,"pbk":6.9,"oth":4.8,"gps":"Kevin Lau","opp":[["Alice Lau","DAP"]]},{"n":54,"name":"Pelawan","w21":"GPS","maj":100,"total21":15931,"g":27.7,"psb":23.6,"ph":27.1,"pbk":19.7,"oth":1.9,"gps":"Michael Tiang","opp":[["Irene Wong","DAP"],["Priscilla Lau","PBK"]]},{"n":55,"name":"Nangka","w21":"GPS","maj":10804,"total21":14339,"g":84.1,"psb":8.8,"ph":0,"pbk":7.2,"oth":-0.0,"gps":"Dr Annuar Rapaee","opp":[["Tiong Ing Tung","Independent"],["Kho Mung Ming","Independent"],["Tieh Sing Ming","Independent"]]},{"n":56,"name":"Dalat","w21":"GPS","maj":6625,"total21":7545,"g":93.9,"psb":0,"ph":0,"pbk":6.1,"oth":0.0,"gps":"Fatimah Abdullah","opp":[]},{"n":57,"name":"Tellian","w21":"GPS","maj":2917,"total21":6108,"g":70.1,"psb":22.3,"ph":4.7,"pbk":2.8,"oth":0.0,"gps":"Royston Valentine","opp":[]},{"n":58,"name":"Balingian","w21":"GPS","maj":2904,"total21":5696,"g":71.1,"psb":20.1,"ph":8.7,"pbk":0,"oth":0.0,"gps":"Abdul Yakub Arbi","opp":[["Timah Unchat","PBDS"]]},{"n":59,"name":"Tamin","w21":"GPS","maj":3588,"total21":11966,"g":65.0,"psb":35.0,"ph":0,"pbk":0,"oth":-0.0,"gps":"Christopher Gira Sambang","opp":[["Anthony Didy Entawamat","PBDS"]]},{"n":60,"name":"Kakus","w21":"GPS","maj":1897,"total21":10128,"g":52.4,"psb":33.7,"ph":3.7,"pbk":3.3,"oth":6.9,"gps":"John Sikie Tayai","opp":[["John Brian Anthony","PBDS"]]},{"n":61,"name":"Pelagus","w21":"GPS","maj":1049,"total21":5050,"g":56.3,"psb":35.5,"ph":5.0,"pbk":1.7,"oth":1.5,"gps":"Cerisologo Sabut","opp":[["Larry Sng","PBM"]]},{"n":62,"name":"Katibas","w21":"GPS","maj":2997,"total21":6498,"g":64.6,"psb":18.5,"ph":11.7,"pbk":2.3,"oth":2.9,"gps":"Lidam Assan","opp":[]},{"n":63,"name":"Bukit Goram","w21":"GPS","maj":3538,"total21":6209,"g":68.5,"psb":11.1,"ph":11.5,"pbk":4.8,"oth":4.1,"gps":"Jefferson Jamit Unyat","opp":[]},{"n":64,"name":"Baleh","w21":"GPS","maj":1909,"total21":5721,"g":61.9,"psb":28.5,"ph":8.2,"pbk":1.4,"oth":-0.1,"gps":"Nicholas Kudi Jantai Masing","opp":[["Liton Manjah","PBDS"]]},{"n":65,"name":"Belaga","w21":"GPS","maj":2245,"total21":5038,"g":70.5,"psb":25.9,"ph":0,"pbk":1.9,"oth":1.6,"gps":"Liwan Lagang","opp":[["Richard Saging","PBDS"]]},{"n":66,"name":"Murum","w21":"GPS","maj":2919,"total21":6924,"g":66.2,"psb":24.0,"ph":7.4,"pbk":0,"oth":2.3,"gps":"Kennedy Chukpai Ugon","opp":[["Ghosten Wan Imang","PBDS"]]},{"n":67,"name":"Jepak","w21":"GPS","maj":4243,"total21":9045,"g":69.4,"psb":22.5,"ph":0,"pbk":6.5,"oth":1.6,"gps":"Iskandar Turkee","opp":[["Abdul Jalil","Independent"]]},{"n":68,"name":"Tanjong Batu","w21":"GPS","maj":23,"total21":11559,"g":35.4,"psb":9.3,"ph":35.2,"pbk":19.1,"oth":1.1,"gps":"Johnny Pang","opp":[["Tony Chiew","DAP"]]},{"n":69,"name":"Kemena","w21":"GPS","maj":3611,"total21":10094,"g":62.8,"psb":27.0,"ph":4.0,"pbk":2.9,"oth":3.3,"gps":"Stephen Rundi Utom","opp":[["Bernard Tahim Bael","PBDS"]]},{"n":70,"name":"Samalaju","w21":"GPS","maj":6043,"total21":11247,"g":67.1,"psb":13.3,"ph":13.4,"pbk":4.5,"oth":1.7,"gps":"Majang Renggi","opp":[["Baba Emperan","PBDS"],["Simon Petrus Nyandang","PBK"]]},{"n":71,"name":"Bekenu","w21":"GPS","maj":5397,"total21":7982,"g":79.6,"psb":4.7,"ph":12.0,"pbk":3.7,"oth":-0.0,"gps":"Nur Fatin Syafawani Tahamat","opp":[]},{"n":72,"name":"Lambir","w21":"GPS","maj":5790,"total21":10093,"g":69.1,"psb":11.7,"ph":11.3,"pbk":7.8,"oth":0.1,"gps":"Ripin Lamat","opp":[]},{"n":73,"name":"Piasau","w21":"GPS","maj":4988,"total21":10195,"g":66.6,"psb":8.0,"ph":17.7,"pbk":6.5,"oth":1.2,"gps":"Sebastian Ting","opp":[["Devora Chung","PBK"]]},{"n":74,"name":"Pujut","w21":"GPS","maj":1566,"total21":12379,"g":44.9,"psb":13.5,"ph":32.2,"pbk":8.3,"oth":1.1,"gps":"Adam Yii","opp":[["Voon Kai Foo","DAP"],["Leslie Ting","PBK"]]},{"n":75,"name":"Senadin","w21":"GPS","maj":7591,"total21":16910,"g":62.3,"psb":11.2,"ph":17.4,"pbk":6.0,"oth":3.0,"gps":"Lee Kim Shin","opp":[["Alan Ling","DAP"],["Eric Ngieng","PBK"],["Tibin Sidu","Independent"]]},{"n":76,"name":"Marudi","w21":"GPS","maj":5976,"total21":10965,"g":74.5,"psb":20.0,"ph":3.4,"pbk":0.9,"oth":1.2,"gps":"Penguang Manggil","opp":[["Jesica Sim","PBDS"]]},{"n":77,"name":"Telang Usan","w21":"GPS","maj":2422,"total21":6457,"g":59.8,"psb":22.3,"ph":16.9,"pbk":1.1,"oth":-0.1,"gps":"Dennis Ngau","opp":[["Mary Jangin","PBDS"],["Tommy Raymond Jok","Independent"],["George Laeng","Independent"]]},{"n":78,"name":"Mulu","w21":"GPS","maj":2875,"total21":5594,"g":66.7,"psb":15.3,"ph":14.5,"pbk":3.6,"oth":-0.0,"gps":"Gerawat Gala","opp":[["Damien Epoi","PBDS"],["Boyce Ngau Anyi","Independent"]]},{"n":79,"name":"Bukit Kota","w21":"GPS","maj":4986,"total21":8190,"g":78.8,"psb":17.9,"ph":0,"pbk":2.5,"oth":0.8,"gps":"Abdul Rahman Ismail","opp":[["Hj Ali","Independent"]]},{"n":80,"name":"Batu Danau","w21":"GPS","maj":706,"total21":5706,"g":53.1,"psb":40.7,"ph":4.7,"pbk":1.4,"oth":0.1,"gps":"Jack Liam","opp":[["Peri Lusong","PBDS"]]},{"n":81,"name":"Ba’kelalan","w21":"PSB","maj":680,"total21":4912,"g":40.9,"psb":54.7,"ph":1.2,"pbk":2.2,"oth":1.0,"gps":"Baru Bian","opp":[["Pita Asut @ Peter","PBDS"]],"defect":true},{"n":82,"name":"Bukit Sari","w21":"GPS","maj":5636,"total21":7297,"g":87.5,"psb":10.3,"ph":0,"pbk":2.3,"oth":-0.0,"gps":"Awang Tengah Ali Hasan","opp":[]}];
+var DEF={swing:0,leakPSB:.25,follow:.6,leakPH:.2,sdG:4,sdS:6};
+var P=Object.assign({},DEF), N=12000, filt='all', last=null;
+function $(i){return document.getElementById(i)}
+function pct(x){if(x>.995)return '>99%';if(x>0&&x<.005)return '<1%';return (x*100<10&&x>0?(x*100).toFixed(1):Math.round(x*100))+'%'}
+function tick(){
+  var t=Date.parse('2026-12-12T08:00:00+08:00')-Date.now(),el=$('cd');
+  if(t<=0){el.innerHTML='<div><b>12 Dis</b><span>Hari mengundi</span></div>';return}
+  var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+  el.innerHTML='<div><b>'+d+'</b><span>hari</span></div><div><b>'+h+'</b><span>jam</span></div><div><b>'+m+'</b><span>minit</span></div><div><b>'+s+'</b><span>saat</span></div>';
+}
+function card(k,v,n,c){return '<div class="card"><div class="k">'+k+'</div><div class="v '+(c||'')+'">'+v+'</div><div class="n">'+n+'</div></div>'}
+function render(){
+  var r=last=run(SEATS,P,N,20261212);
+  $('lead').innerHTML='Dengan andaian semasa, GPS dijangka mendapat sekitar <b>'+Math.round(r.mean)+' kerusi</b> (julat 90%: '+r.p5+'–'+r.p95+'). Ia sudah ada 29 kerusi dan hanya perlu 13 daripada 53 kerusi yang dipertandingkan untuk majoriti mudah.';
+  $('cards').innerHTML=
+    card('GPS majoriti (42+)',pct(r.pMaj),'29 sudah terkunci; perlu 13 lagi','g')+
+    card('GPS dua pertiga (55+)',pct(r.pTwo3),'perlu 26 daripada 53','g')+
+    card('Median kerusi GPS',r.median,'purata '+r.mean.toFixed(1))+
+    card('Julat 90%',r.p5+'–'+r.p95,'kerusi GPS')+
+    card('GPS 65+',pct(r.p65),'2021: 76 kerusi')+
+    card('Pembangkang (purata)',(82-r.mean).toFixed(1),'DAP menang purata '+r.dapMean.toFixed(1)+' (2021: 2)','y');
+  $('nn').textContent=N.toLocaleString('en-US');
+  hist(r); table(r);
+}
+function hist(r){
+  var W=640,H=260,L=30,B=30,T=10,lo=30,hi=82,bw=(W-L-6)/(hi-lo+1),mx=0,i;
+  for(i=lo;i<=hi;i++)mx=Math.max(mx,r.hist[i]);
+  var s='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+W+'" y2="'+(H-B)+'" stroke="#2a3d5e"/>';
+  for(i=lo;i<=hi;i++){var h=mx?(r.hist[i]/mx)*(H-B-T):0,x=L+(i-lo)*bw,c=i>=55?'#16A34A':i>=42?'#3B82F6':'#EF4444';
+    s+='<rect x="'+x.toFixed(1)+'" y="'+(H-B-h).toFixed(1)+'" width="'+(bw-1).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+c+'" opacity=".85"><title>'+i+' kerusi: '+(r.hist[i]/r.N*100).toFixed(1)+'%</title></rect>';}
+  [[42,'42'],[55,'55']].forEach(function(m){var x=L+(m[0]-lo)*bw;s+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+(H-B)+'" stroke="#FCD34D" stroke-dasharray="4 3"/><text x="'+(x+4)+'" y="'+(T+10)+'" fill="#FCD34D" font-size="11">'+m[1]+'</text>';});
+  for(i=30;i<=80;i+=10){var x=L+(i-lo)*bw+bw/2;s+='<text x="'+x+'" y="'+(H-10)+'" fill="#7488AB" font-size="11" text-anchor="middle">'+i+'</text>';}
+  s+='<text x="'+(W/2)+'" y="'+(H-0)+'" fill="#7488AB" font-size="10" text-anchor="middle">kerusi GPS</text>';
+  $('hist').innerHTML=s;
+}
+function tags(arr){return arr.map(function(o){return '<span class="tag t-'+o[1]+'">'+o[1]+'</span>'+o[0]}).join('<br>')}
+function table(r){
+  var pm={};r.seatP.forEach(function(x){pm[x.n]=x.p});
+  var rows=SEATS.filter(function(s){return s.opp.length}).filter(function(s){
+    var p=pm[s.n];
+    if(filt==='dap')return s.opp.some(function(o){return o[1]==='DAP'});
+    if(filt==='close')return p<.9;
+    if(filt==='21')return s.w21!=='GPS';
+    return true}).sort(function(a,b){return pm[a.n]-pm[b.n]});
+  $('tb').innerHTML=rows.map(function(s){var p=pm[s.n],c=p>=.85?'#16A34A':p>=.5?'#3B82F6':p>=.25?'#F59E0B':'#EF4444';
+    return '<tr><td><b>N.'+s.n+'</b> '+s.name+'</td><td>'+s.w21+' · maj. '+s.maj.toLocaleString('en-US')+'<br><span style="color:#7488AB">GPS '+s.g+'% · PSB '+s.psb+'% · PH '+s.ph+'%</span></td><td><span class="tag t-GPS">GPS</span>'+s.gps+'<br>'+tags(s.opp)+'</td><td class="num"><b style="color:'+c+'">'+pct(p)+'</b></td><td style="width:90px"><div class="bar"><i style="width:'+(p*100).toFixed(0)+'%;background:'+c+'"></i></div></td></tr>';}).join('')||'<tr><td colspan="5">Tiada kerusi.</td></tr>';
+}
+$('un').innerHTML=SEATS.filter(function(s){return !s.opp.length}).map(function(s){return '<span class="chip"><b>N.'+s.n+'</b> '+s.name+'</span>'}).join('');
+var timer;
+function bind(id,key,fmt,sc){$(id).addEventListener('input',function(){var v=+this.value;P[key]=sc?v/sc:v;$('v-'+id).textContent=fmt(v);clearTimeout(timer);timer=setTimeout(render,120)})}
+bind('sw','swing',function(v){return (v>0?'+':'')+v+' mata'});
+bind('lp','leakPSB',function(v){return v+'%'},100);
+bind('fo','follow',function(v){return v+'%'},100);
+bind('lh','leakPH',function(v){return v+'%'},100);
+bind('ss','sdS',function(v){return v+' mata'});
+$('rs').onclick=function(){P=Object.assign({},DEF);[['sw',0],['lp',25],['fo',60],['lh',20],['ss',6]].forEach(function(x){$(x[0]).value=x[1];$('v-'+x[0]).textContent=x[0]==='sw'?'0 mata':x[0]==='ss'?'6 mata':x[1]+'%'});render()};
+document.querySelectorAll('#tools button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tools button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');filt=b.dataset.f;table(last)}});
+tick();setInterval(tick,1000);render();
+</script>
+</body>
+</html>
