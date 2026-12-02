@@ -60,6 +60,13 @@ ul.l{margin-left:18px;color:var(--text2);font-size:13px}
 ul.l li{margin:4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:11.5px;background:var(--surf2);border:1px solid var(--border);border-radius:14px;padding:3px 9px;color:var(--text2)}
+#live .box{background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);padding:14px}
+.lv-bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:10px 0 4px;background:#16233f}
+.lv-bar div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;min-width:0;overflow:hidden}
+.pill{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;letter-spacing:.4px}
+.pill.ok{background:rgba(34,197,94,.15);color:#4ADE80;border:1px solid rgba(34,197,94,.35)}
+.pill.wait{background:rgba(252,211,77,.12);color:var(--gold);border:1px solid rgba(252,211,77,.3)}
+.up{color:#F87171;font-weight:800}
 footer{padding:24px 0 80px;color:var(--text3);font-size:12px}
 .home-fab{position:fixed;left:14px;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .95rem;border-radius:999px;background:rgba(8,21,38,.93);border:1px solid #1E3A5F;color:#E2E8F0;font:700 .78rem/1 'Segoe UI',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .home-fab:hover{border-color:#3B82F6;color:#fff}
@@ -73,6 +80,12 @@ footer{padding:24px 0 80px;color:var(--text3);font-size:12px}
   <p class="sub">29 kerusi GPS menang tanpa bertanding. Baki 53 kerusi dipertandingkan. Simulasi Monte Carlo ini bermula daripada keputusan rasmi 2021 dan senarai calon rasmi 2026. Ia model andaian yang boleh diubah, <b>bukan tinjauan pendapat atau ramalan rasmi</b>.</p>
   <div class="cd" id="cd"></div>
 </div></header>
+
+<section id="live"><div class="wrap">
+  <h2>Keputusan langsung <span id="lv-pill" class="pill wait">MENUNGGU</span></h2>
+  <p class="lead" id="lv-lead">Keputusan setiap kerusi dipaparkan di sini sebaik sahaja SPR mengumumkannya pada 12 Disember (data melalui electiondata.my). Sebelum itu, halaman ini menunjukkan simulasi sahaja.</p>
+  <div class="box" id="lv-box" style="display:none"></div>
+</div></section>
 
 <section><div class="wrap">
   <h2>Keputusan simulasi</h2>
@@ -108,7 +121,7 @@ footer{padding:24px 0 80px;color:var(--text3);font-size:12px}
     <button data-f="close">GPS di bawah 90%</button>
     <button data-f="21">Pembangkang menang 2021</button>
   </div>
-  <div class="tw"><table><thead><tr><th>Kerusi</th><th>2021</th><th>Calon 2026</th><th>GPS menang</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Kerusi</th><th>2021</th><th>Calon 2026</th><th>GPS menang</th><th></th><th>Keputusan</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
 <section><div class="wrap">
@@ -232,7 +245,7 @@ function table(r){
     if(filt==='21')return s.w21!=='GPS';
     return true}).sort(function(a,b){return pm[a.n]-pm[b.n]});
   $('tb').innerHTML=rows.map(function(s){var p=pm[s.n],c=p>=.85?'#16A34A':p>=.5?'#3B82F6':p>=.25?'#F59E0B':'#EF4444';
-    return '<tr><td><b>N.'+s.n+'</b> '+s.name+'</td><td>'+s.w21+' · maj. '+s.maj.toLocaleString('en-US')+'<br><span style="color:#7488AB">GPS '+s.g+'% · PSB '+s.psb+'% · PH '+s.ph+'%</span></td><td><span class="tag t-GPS">GPS</span>'+s.gps+'<br>'+tags(s.opp)+'</td><td class="num"><b style="color:'+c+'">'+pct(p)+'</b></td><td style="width:90px"><div class="bar"><i style="width:'+(p*100).toFixed(0)+'%;background:'+c+'"></i></div></td></tr>';}).join('')||'<tr><td colspan="5">Tiada kerusi.</td></tr>';
+    return '<tr><td><b>N.'+s.n+'</b> '+s.name+'</td><td>'+s.w21+' · maj. '+s.maj.toLocaleString('en-US')+'<br><span style="color:#7488AB">GPS '+s.g+'% · PSB '+s.psb+'% · PH '+s.ph+'%</span></td><td><span class="tag t-GPS">GPS</span>'+s.gps+'<br>'+tags(s.opp)+'</td><td class="num"><b style="color:'+c+'">'+pct(p)+'</b></td><td style="width:90px"><div class="bar"><i style="width:'+(p*100).toFixed(0)+'%;background:'+c+'"></i></div></td><td>'+resCell(s.n,p)+'</td></tr>';}).join('')||'<tr><td colspan="6">Tiada kerusi.</td></tr>';
 }
 $('un').innerHTML=SEATS.filter(function(s){return !s.opp.length}).map(function(s){return '<span class="chip"><b>N.'+s.n+'</b> '+s.name+'</span>'}).join('');
 var timer;
@@ -244,7 +257,47 @@ bind('lh','leakPH',function(v){return v+'%'},100);
 bind('ss','sdS',function(v){return v+' mata'});
 $('rs').onclick=function(){P=Object.assign({},DEF);[['sw',0],['lp',25],['fo',60],['lh',20],['ss',6]].forEach(function(x){$(x[0]).value=x[1];$('v-'+x[0]).textContent=x[0]==='sw'?'0 mata':x[0]==='ss'?'6 mata':x[1]+'%'});render()};
 document.querySelectorAll('#tools button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tools button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');filt=b.dataset.f;table(last)}});
-tick();setInterval(tick,1000);render();
+
+var LIVE_START=Date.parse('2026-12-12T08:00:00+08:00'), RES={}, RES_AT=0, RES_ERR=false;
+function party(b){var t=((b.p||'')+' '+(b.c||'')).toUpperCase();
+  if(/GPS|PBB|SUPP|PRS|PDP/.test(t))return 'GPS'; if(/DAP/.test(t))return 'DAP'; return 'Lain';}
+function resCell(n,p){var r=RES[n];if(!r)return '<span style="color:#7488AB">—</span>';
+  var up=(r.party==='GPS')!==(p>=.5);
+  return '<span class="tag t-'+(r.party==='GPS'?'GPS':r.party==='DAP'?'DAP':'Independent')+'">'+r.party+'</span>'+r.name+'<br><span style="color:#7488AB">maj. '+(r.maj||0).toLocaleString('en-US')+'</span>'+(up?' <span class="up">kejutan</span>':'');}
+function liveRender(){
+  var box=$('lv-box'),pill=$('lv-pill'),lead=$('lv-lead');
+  var dec=Object.keys(RES).map(Number),nd=dec.length,unopp=last?last.unopp:29,tot=last?last.contested:53;
+  if(nd===0){
+    pill.className='pill wait';pill.textContent=Date.now()<LIVE_START?'MENUNGGU HARI MENGUNDI':RES_ERR?'DATA BELUM TERSEDIA':'MENUNGGU KEPUTUSAN';
+    box.style.display='none';return;}
+  var gps=unopp,dap=0,lain=0,brier=0,hit=0,ups=[],pm={};
+  last.seatP.forEach(function(x){pm[x.n]=x.p});
+  dec.forEach(function(n){var r=RES[n],o=r.party==='GPS'?1:0,p=pm[n];
+    if(o)gps++;else if(r.party==='DAP')dap++;else lain++;
+    if(p!=null){brier+=(p-o)*(p-o);if((p>=.5)===!!o)hit++;else ups.push('N.'+n+' '+SEATS[n-1].name);}});
+  var left=tot-nd, exp=gps;
+  last.seatP.forEach(function(x){if(!RES[x.n])exp+=x.p});
+  pill.className='pill ok';pill.textContent=left?'LANGSUNG · '+nd+'/'+tot+' DIUMUMKAN':'KEPUTUSAN PENUH';
+  lead.textContent='Keputusan rasmi SPR (melalui electiondata.my), dikemas kini setiap 30 saat. Kerusi tanpa bertanding sudah dikira untuk GPS.';
+  var W=function(v,c,l){return '<div style="flex:'+v+';background:'+c+'">'+(v>=3?l+' '+v:'')+'</div>'};
+  var msg=gps>=55?'GPS sudah melepasi dua pertiga (55).':gps>=42?'GPS sudah memperoleh majoriti mudah (42).':'GPS memerlukan '+(42-gps)+' lagi untuk majoriti mudah.';
+  box.style.display='block';
+  box.innerHTML='<div class="cards">'+
+    card('GPS',gps,msg,'g')+card('DAP',dap,'2021: 2','r')+card('Lain-lain',lain,'bebas / PBDS / PBK / PBM')+
+    card('Belum diumum',left,'daripada '+tot+' kerusi dipertandingkan')+
+    card('Jangkaan model (jumlah GPS)',Math.round(exp),'ikut keputusan setakat ini; sebelum keputusan: '+Math.round(last.mean),'y')+'</div>'+
+    '<div class="lv-bar">'+W(gps,'#16A34A','GPS')+W(dap,'#B91C1C','DAP')+W(lain,'#64748B','Lain')+W(left,'#1b2b4a','')+'</div>'+
+    '<p class="lead" style="margin:10px 0 0">Ketepatan model setakat ini: '+hit+' daripada '+nd+' kerusi diumumkan sama dengan pilihan model (kebarangkalian GPS 50% ke atas = GPS menang). Skor Brier '+(brier/nd).toFixed(3)+' (0 sempurna, 0.25 = meneka 50-50).'+(ups.length?' Kejutan: '+ups.join(', ')+'.':'')+' Sampel kecil pada peringkat awal; jangan menilai model sebelum lebih banyak kerusi diumumkan.</p>';
+}
+function loadRes(){
+  if(Date.now()<LIVE_START){liveRender();return}
+  fetch('/api/results?e=sarawak',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+    RES_ERR=false;var m={};
+    (j.data.seats||[]).forEach(function(x){if(x.declared&&x.w){m[x.i+1]={party:party({p:x.w.party,c:x.w.coal}),name:x.w.name,maj:x.maj}}});
+    RES=m;liveRender();if(last)table(last);
+  }).catch(function(){RES_ERR=true;liveRender()});
+}
+tick();setInterval(tick,1000);render();loadRes();setInterval(loadRes,30000);
 </script>
 </body>
 </html>
