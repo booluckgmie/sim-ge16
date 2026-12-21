@@ -67,6 +67,7 @@ ul.l li{margin:4px 0}
 .pill.ok{background:rgba(34,197,94,.15);color:#4ADE80;border:1px solid rgba(34,197,94,.35)}
 .pill.wait{background:rgba(252,211,77,.12);color:var(--gold);border:1px solid rgba(252,211,77,.3)}
 .up{color:#F87171;font-weight:800}
+.ok{color:#4ADE80;font-weight:800}.no{color:#F87171;font-weight:800}
 footer{padding:24px 0 80px;color:var(--text3);font-size:12px}
 .home-fab{position:fixed;left:14px;bottom:14px;z-index:60;display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .95rem;border-radius:999px;background:rgba(8,21,38,.93);border:1px solid #1E3A5F;color:#E2E8F0;font:700 .78rem/1 'Segoe UI',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .home-fab:hover{border-color:#3B82F6;color:#fff}
@@ -85,6 +86,22 @@ footer{padding:24px 0 80px;color:var(--text3);font-size:12px}
   <h2>Keputusan langsung <span id="lv-pill" class="pill wait">MENUNGGU</span></h2>
   <p class="lead" id="lv-lead">Keputusan setiap kerusi dipaparkan di sini sebaik sahaja SPR mengumumkannya pada 12 Disember (data melalui electiondata.my). Sebelum itu, halaman ini menunjukkan simulasi sahaja.</p>
   <div class="box" id="lv-box" style="display:none"></div>
+</div></section>
+
+<section id="skor"><div class="wrap">
+  <h2>Kad skor: model lwn keputusan rasmi <span class="pill ok">12 DIS 2026</span></h2>
+  <p class="lead">Model dinilai <b>seperti yang diterbitkan pada 2 Disember</b> (andaian lalai, tiada penalaan semula) terhadap keputusan rasmi SPR: GPS 77, DAP 3, PBM 1, bebas 1. Kebarangkalian setiap kerusi di bawah ialah angka lalai itu dan tidak berubah apabila peluncur di atas diubah.</p>
+  <div class="cards" id="sk-cards"></div>
+  <div class="note" style="margin:14px 0">
+    <b>Bacaan jujur:</b> jumlah kerusi menepati, tetapi kebarangkalian setiap kerusi <b>tidak lebih baik</b> daripada tekaan mudah "keputusan 2021 berulang". Ralat saling membatalkan: dua kerusi yang model yakin untuk GPS (Batu Lintang, Pelagus) ditewaskan, dan lima kerusi yang model condongkan ke pembangkang dimenangi GPS. Model juga memandang rendah undi GPS sebanyak lebih kurang 6.5 mata secara purata. Dengan penalaan semula selepas keputusan (ayunan kira-kira +6 hingga +8 mata untuk GPS), skor Brier jatuh ke sekitar 0.076, hanya setanding tekaan mudah, dan ini <b>dalam sampel</b>, bukan ujian bebas. Hanya 53 kerusi, dan ralat antara kerusi saling berkait.
+  </div>
+  <div class="tools" id="sk-tools">
+    <button data-f="all" class="on">Semua (53)</button>
+    <button data-f="miss">Tersilap sahaja</button>
+    <button data-f="dap">Kerusi DAP bertanding</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Kerusi</th><th>Model: GPS menang</th><th>Keputusan rasmi</th><th>Undi GPS: model → sebenar</th><th>Tepat?</th></tr></thead><tbody id="sk-tb"></tbody></table></div>
+  <p class="lead" style="margin-top:10px;font-size:12px">Sumber keputusan: SPR melalui pilihanraya.my (PRN Sarawak ke-13). Brier: purata kuasa dua ralat kebarangkalian, 0 = sempurna, 0.25 = meneka 50-50. Undi GPS 68.9% ialah angka bagi 53 kerusi dipertandingkan, ditimbang dengan undi 2026. Undi sah di kerusi ini kira-kira 44% lebih tinggi daripada 2021 (pemilih bertambah), jadi asas 2021 model sudah lapuk.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -298,6 +315,26 @@ function loadRes(){
   }).catch(function(){RES_ERR=true;liveRender()});
 }
 tick();setInterval(tick,1000);render();loadRes();setInterval(loadRes,30000);
+var SK=[[1,"Opar",0.994,1,"GPS","Billy anak Sujang",70.7,53.1,5959,"GPS"],[2,"Tasik Biru",0.921,1,"GPS","Henry @ Harry anak Jinep",69.9,60.2,6874,"GPS"],[9,"Padungan",0.201,0,"DAP","Michael Kong Feng Nian",40.2,37.5,2198,"PH"],[10,"Pending",0.287,0,"DAP","Violet Yong Wui Wui",45.8,39.7,1151,"PH"],[11,"Batu Lintang",0.989,0,"DAP","Kelvin Yii Lee Wuen",41.8,56.6,2566,"PSB"],[12,"Kota Sentosa",0.691,1,"GPS","Yap Yau Sin",51.2,47.3,875,"GPS"],[13,"Batu Kitang",0.947,1,"GPS","Lo Khere Chiang",68.4,61.9,7159,"GPS"],[14,"Batu Kawah",0.998,1,"GPS","Sim Kui Hian",76.7,70.2,10677,"GPS"],[17,"Stakan",1,1,"GPS","Hamzah bin Brahim",91.6,78.2,15691,"GPS"],[18,"Serembu",1.0,1,"GPS","Miro anak Simuh",72.5,66.9,5180,"GPS"],[19,"Mambong",1,1,"GPS","Jerip anak Susil",70.3,60.9,9945,"GPS"],[20,"Tarat",0.988,1,"GPS","Roland Sagah Wee Inn",76.4,66.4,9631,"GPS"],[21,"Tebedu",1,1,"GPS","Simon Sinang @ Sinang anak Bada",77.7,68.8,7221,"GPS"],[22,"Kedup",1.0,1,"GPS","Maclaine Ben @ Martin Ben",81.2,69.8,8165,"GPS"],[23,"Bukit Semuja",1,1,"GPS","John anak Ilus",82.0,75.9,9341,"GPS"],[30,"Balai Ringin",0.99,1,"GPS","Snowdan Lawan",74.9,66.8,5803,"GPS"],[31,"Bukit Begunan",0.999,1,"GPS","Mong anak Dagang",69.1,68.3,4010,"GPS"],[32,"Simanggang",1.0,1,"GPS","Leonard Libau anak Anol",50.3,61.1,135,"GPS"],[34,"Batang Ai",0.46,1,"GPS","Malcolm Mussen anak Lamoh",68.2,49.4,3187,"GPS"],[38,"Kalaka",1,1,"GPS","Mohamad bin Duri",91.0,77.2,6425,"GPS"],[39,"Krian",0.961,1,"GPS","Friday anak Belik",53.7,52,1519,"GPS"],[40,"Kabong",0.999,1,"GPS","Nor-E-Fadzwie bin Salleh",90.3,74.7,7679,"GPS"],[44,"Jemoreng",1,1,"GPS","Juanda bin Jaya",81.9,87.6,5463,"GPS"],[46,"Meradong",0.984,1,"GPS","Ding Kuong Hiing",67.1,65.6,5073,"GPS"],[47,"Pakan",0.959,1,"GPS","William Ikom",46.0,45.8,904,"GPS"],[48,"Meluan",0.977,1,"GPS","Rolland Duat anak Jubin",56.4,64.4,1628,"GPS"],[49,"Ngemah",0.091,0,"Bebas","Anyi anak Jana",45.6,34.4,610,"GPS"],[50,"Machan",0.97,1,"GPS","Allan Siden Gramong",74.7,63.7,4631,"GPS"],[51,"Bukit Assek",0.395,1,"GPS","Chieng Jin Ek",62.8,38.2,6142,"GPS"],[52,"Dudong",0.718,1,"GPS","Tiong King Sing",76.0,54.2,13369,"GPS"],[53,"Bawang Assan",0.349,1,"GPS","Kevin Lau Kor Jie",74.3,47.4,7637,"PSB"],[54,"Pelawan",0.082,1,"GPS","Michael Tiang Ming Tee",55.4,33.6,6805,"GPS"],[55,"Nangka",1,1,"GPS","Annuar bin Rapa'ee",92.5,86.3,15782,"GPS"],[58,"Balingian",1.0,1,"GPS","Abdul Yakub bin Arbi",78.4,77.9,4541,"GPS"],[59,"Tamin",1.0,1,"GPS","Christopher Gira @ Gira anak Sambang",74.6,73.8,7578,"GPS"],[60,"Kakus",0.94,1,"GPS","John Sikie anak Tayai",59.4,61.6,2602,"GPS"],[61,"Pelagus",0.987,0,"PBM","Larry Soon @ Larry Sng Wei Shien",48.5,66.2,188,"GPS"],[64,"Baleh",0.998,1,"GPS","Nicholas Kudi anak Jantai",81.9,70.7,4217,"GPS"],[65,"Belaga",1,1,"GPS","Liwan Lagang",78.3,77.0,3413,"GPS"],[66,"Murum",1.0,1,"GPS","Kennedy Chukpai Ugon",70.2,73.7,4034,"GPS"],[67,"Jepak",1,1,"GPS","Iskandar bin Turkee",66.9,75.0,4815,"GPS"],[68,"Tanjong Batu",0.041,1,"GPS","Pang Leong Ming",51.7,37.7,661,"GPS"],[69,"Kemena",0.997,1,"GPS","Stephen Rundi anak Utom",68.3,70.3,5301,"GPS"],[70,"Samalaju",1,1,"GPS","Majang anak Renggi",78.8,73.1,11055,"GPS"],[73,"Piasau",0.999,1,"GPS","Sebastian Ting Chiew Yew",84.6,72.1,9060,"GPS"],[74,"Pujut",0.741,1,"GPS","Yii Siew Sang",61.0,48.3,5420,"GPS"],[75,"Senadin",1.0,1,"GPS","Lee Kim Sin @ Lee Kim Shin",65.7,65.1,11274,"GPS"],[76,"Marudi",1,1,"GPS","Penguang anak Manggil",84.9,80.2,9003,"GPS"],[77,"Telang Usan",1,1,"GPS","Dennis Ngau",61.4,68.8,2762,"GPS"],[78,"Mulu",1,1,"GPS","Gerawat Gala",82.1,73.4,5653,"GPS"],[79,"Bukit Kota",1,1,"GPS","Abdul Rahman bin Ismail",96.4,83.3,10897,"GPS"],[80,"Batu Danau",0.976,1,"GPS","Jack anak Liam",90.2,64.2,6277,"GPS"],[81,"Ba'Kelalan",1.0,1,"GPS","Baru Bian",86.5,74.0,3797,"PSB"]],skf='all';
+function skRender(){
+  var N=SK.length,hit=0,b=0,nb=0,gw=0,ex=0;
+  SK.forEach(function(r){var p=r[2],o=r[3];if((p>=.5)===!!o)hit++;b+=(p-o)*(p-o);if(r[9]==='GPS'||r[0]===11||r[0]===33||r[0]===81)nb+=(1-o)*(1-o);else nb+=o*o;gw+=o;ex+=p;});
+  $('sk-cards').innerHTML=
+    card('GPS menang (jumlah)','77','Model: median 75 (julat 90% 70–79). Tepat dalam julat.','g')+
+    card('DAP menang','3','Model: sekitar 5 (julat 2–8).','y')+
+    card('Betul pada kerusi',hit+' / '+N,'pilihan model pada 50% ke atas sama dengan keputusan')+
+    card('Skor Brier (model)',(b/N).toFixed(3),'tekaan "2021 berulang": '+(nb/N).toFixed(3)+'; lebih rendah lebih baik','r')+
+    card('Undi GPS (53 kerusi)','68.9%','Model: kira-kira 62%. Dipandang rendah.');
+}
+function skTable(){
+  var D={1:1,9:1,10:1,11:1,12:1,13:1,14:1,46:1,51:1,53:1,54:1,68:1,74:1,75:1};
+  var rows=SK.filter(function(r){var right=(r[2]>=.5)===!!r[3];if(skf==='miss')return !right;if(skf==='dap')return !!D[r[0]];return true});
+  $('sk-tb').innerHTML=rows.map(function(r){var p=r[2],o=r[3],right=(p>=.5)===!!o,c=p>=.85?'#16A34A':p>=.5?'#3B82F6':p>=.25?'#F59E0B':'#EF4444',lab=r[4];
+    return '<tr><td><b>N.'+r[0]+'</b> '+r[1]+'<br><span style="color:#7488AB">2021: '+r[9]+'</span></td><td class="num"><b style="color:'+c+'">'+pct(p)+'</b></td><td><span class="tag t-'+(lab==='GPS'?'GPS':lab==='DAP'?'DAP':'Independent')+'">'+lab+'</span>'+r[5]+'<br><span style="color:#7488AB">maj. '+r[8].toLocaleString('en-US')+'</span></td><td class="num">'+Math.round(r[7])+'% → <b>'+Math.round(r[6])+'%</b></td><td class="'+(right?'ok':'no')+'">'+(right?'Ya':'Tidak')+'</td></tr>';}).join('')||'<tr><td colspan="5">Tiada.</td></tr>';
+}
+document.querySelectorAll('#sk-tools button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#sk-tools button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');skf=b.dataset.f;skTable()}});
+skRender();skTable();
+
 </script>
 </body>
 </html>
