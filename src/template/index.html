@@ -546,6 +546,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
   <button class="snav-btn" id="snav-analysis" onclick="mnavSwitch('analysis')"><span class="snav-ico">📈</span><span class="snav-lbl">Analysis</span></button>
   <button class="snav-btn" id="snav-seats" onclick="mnavSwitch('seats')"><span class="snav-ico">📋</span><span class="snav-lbl">All 222 Seats</span></button>
   <button class="snav-btn" id="snav-states" onclick="mnavSwitch('states')"><span class="snav-ico">🗺</span><span class="snav-lbl">By State</span></button>
+  <button class="snav-btn" id="snav-federal" onclick="mnavSwitch('federal')"><span class="snav-ico">🏛</span><span class="snav-lbl">Federal Politics</span></button>
   <button class="snav-btn" id="snav-controls" onclick="mnavSwitch('controls')"><span class="snav-ico">🎛</span><span class="snav-lbl">Adjust Model</span></button>
   <div class="snav-div"></div>
   <div class="snav-section">PRN 2026</div>
@@ -620,6 +621,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
   <button class="tn" onclick="switchTab('ns9',this)"><span class="tn-ico">🗳</span>PRN N9 2026</button>
   <button class="tn" onclick="switchTab('melaka',this)"><span class="tn-ico">🗳</span>PRN Melaka 2026</button>
   <button class="tn" onclick="switchTab('sarawak',this)"><span class="tn-ico">🗳</span>PRN Sarawak 2026</button>
+  <button class="tn" onclick="switchTab('federal',this)"><span class="tn-ico">🏛</span>Federal Politics</button>
   <button class="tn" onclick="switchTab('method',this)"><span class="tn-ico">📖</span>Methodology</button>
 </nav>
 
@@ -1383,6 +1385,96 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
         </span>
         <span class="prn-intel-arr">→</span>
       </a>
+
+    </div>
+  </div>
+
+  <!-- TAB: FEDERAL POLITICS -->
+  <div class="vp" id="tab-federal">
+    <div class="prn-wrap">
+
+      <div class="prn-banner" style="background:linear-gradient(135deg,rgba(37,99,235,.10),rgba(37,99,235,.03))">
+        <div class="prn-eye" style="color:var(--text3)">Federal politics · situation as of 21 Dec 2026</div>
+        <div class="prn-title" style="color:var(--text)">BN exits the unity government</div>
+        <div class="prn-date" style="color:#B45309">📅 21 Dec 2026 &nbsp;·&nbsp; Dewan Rakyat: 222 seats, 4 vacant, 218 sitting</div>
+        <div class="prn-note" style="color:var(--text2)">Fast-moving story. Figures are from news reports of 21 Dec and may change within hours; check the sources at the bottom.</div>
+      </div>
+
+      <div class="sec-lbl" style="padding:.25rem 0 .5rem">Where things stand</div>
+      <div class="prn-prob-strip">
+        <div class="prn-prob"><div class="prn-prob-n" style="color:var(--green)">126</div><div class="prn-prob-lbl">MPs still backing Anwar</div><div class="prn-prob-sub">was 156 before BN's 30</div></div>
+        <div class="prn-prob"><div class="prn-prob-n">110</div><div class="prn-prob-lbl">Needed for a majority</div><div class="prn-prob-sub">of 218 sitting MPs</div></div>
+        <div class="prn-prob"><div class="prn-prob-n" style="color:#2563EB">+16</div><div class="prn-prob-lbl">Margin over majority</div><div class="prn-prob-sub">17 switching MPs would remove it</div></div>
+        <div class="prn-prob"><div class="prn-prob-n" style="color:#EF4444">−22</div><div class="prn-prob-lbl">Short of two-thirds</div><div class="prn-prob-sub">148 needed for constitutional changes</div></div>
+      </div>
+
+      <div class="prn-vshare">
+        <div class="prn-vshare-hdr"><span class="prn-vshare-title">Who backs the government (126 MPs)</span><span class="prn-vshare-sub">FMT / CNA, 21 Dec 2026</span></div>
+        <div class="prn-vbar">
+          <div class="prn-vseg" style="flex:75;background:#EF4444">PH 75</div>
+          <div class="prn-vseg" style="flex:23;background:#16A34A">GPS 23</div>
+          <div class="prn-vseg" style="flex:8;background:#0891B2">GRS+STAR 8</div>
+          <div class="prn-vseg" style="flex:13;background:#7C3AED">CSA 13</div>
+          <div class="prn-vseg" style="flex:3;background:#D97706">WAR 3</div>
+          <div class="prn-vseg" style="flex:4;background:#4B5563">4</div>
+        </div>
+        <div class="prn-vleg">
+          <div class="prn-vleg-item"><div class="prn-vleg-sq" style="background:#EF4444"></div>PH 75</div>
+          <div class="prn-vleg-item"><div class="prn-vleg-sq" style="background:#16A34A"></div>GPS (Sarawak) 23</div>
+          <div class="prn-vleg-item"><div class="prn-vleg-sq" style="background:#0891B2"></div>GRS 7 + STAR 1</div>
+          <div class="prn-vleg-item"><div class="prn-vleg-sq" style="background:#7C3AED"></div>Confidence-and-supply MPs 13 (6 Bersatu, Muda 1, 6 independents)</div>
+          <div class="prn-vleg-item"><div class="prn-vleg-sq" style="background:#D97706"></div>Warisan 3</div>
+          <div class="prn-vleg-item"><div class="prn-vleg-sq" style="background:#4B5563"></div>KDM 2, PBM 1, independent 1</div>
+        </div>
+      </div>
+
+      <div class="sec-lbl" style="padding:.25rem 0 .5rem">Stress test: what if a bloc leaves?</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.875rem 1rem;margin-bottom:1rem">
+        <div style="font-size:11px;color:var(--text2);margin-bottom:.5rem">Tick a bloc to move it to the opposition. Worst case: leavers are counted as opposition, not abstentions.</div>
+        <div id="fed-checks" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-bottom:.625rem">
+          <label><input type="checkbox" data-n="23"> GPS (23)</label>
+          <label><input type="checkbox" data-n="8"> GRS + STAR (8)</label>
+          <label><input type="checkbox" data-n="13"> Confidence-and-supply MPs (13)</label>
+          <label><input type="checkbox" data-n="3"> Warisan (3)</label>
+          <label><input type="checkbox" data-n="4"> KDM / PBM / independent (4)</label>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:.625rem"><label>Extra individual defectors: <b id="fed-xv">0</b> <input type="range" id="fed-x" min="0" max="30" step="1" value="0" style="vertical-align:middle;width:160px"></label></div>
+        <div style="height:22px;border-radius:4px;overflow:hidden;display:flex;margin-bottom:5px">
+          <div id="fed-gbar" style="background:#16A34A;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:flex .15s"></div>
+          <div id="fed-obar" style="background:#6B7280;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:flex .15s"></div>
+        </div>
+        <div id="fed-res" style="font-size:12px;font-weight:700"></div>
+      </div>
+
+      <div class="sec-lbl" style="padding:.25rem 0 .5rem">GE16 model read-out (snapshot of the 222-seat model)</div>
+      <div style="overflow-x:auto;margin-bottom:.5rem">
+        <table style="border-collapse:collapse;width:100%;font-size:12px;min-width:480px">
+          <thead><tr style="text-align:left;color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:.5px"><th style="padding:6px">Scenario</th><th>PH</th><th>BRSM</th><th>PN</th><th>BN</th><th>GPS</th><th>PN+BN</th><th>PH + GPS</th></tr></thead>
+          <tbody style="color:var(--text)">
+            <tr style="border-top:1px solid var(--border)"><td style="padding:6px"><b>Base</b></td><td>94</td><td>8</td><td>50</td><td>40</td><td>28</td><td>90</td><td><b>122</b></td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:6px"><b>Best</b></td><td>110</td><td>0</td><td>42</td><td>40</td><td>28</td><td>82</td><td><b>138</b></td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:6px"><b>Worst</b></td><td>29</td><td>9</td><td>143</td><td>13</td><td>28</td><td><b>156</b></td><td>57</td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:6px"><b>Trend 2026</b></td><td>29</td><td>9</td><td>128</td><td>28</td><td>28</td><td><b>156</b></td><td>57</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:var(--r-sm);padding:.5rem .75rem;font-size:10px;color:var(--text2);margin-bottom:1rem">
+        ⚠ <strong style="color:var(--amber)">What this does and does not show.</strong> The model has no switch for BN and PN standing aside for each other. Read Base as roughly a split field and Trend 2026 as BN and PN coordinating (as in Johor, N. Sembilan and Melaka): that mapping is an interpretation, not a model output. Bersatu is still counted inside PN here although it now backs Anwar. Snapshot of the scenarios as run on 21 Dec 2026.
+      </div>
+
+      <div class="sec-lbl" style="padding:.25rem 0 .5rem">What may happen next (analyst judgement, not model output)</div>
+      <div class="prn-adj" style="border-color:rgba(37,99,235,.25);background:rgba(37,99,235,.04)">
+        <div class="prn-adj-title" style="color:#2563EB">ℹ Scenarios, roughly from most to least likely</div>
+        <div class="prn-adj-row"><span class="prn-adj-seat">1</span><span class="prn-adj-txt"><b>Anwar survives</b> on PH, GPS, GRS and the confidence-and-supply MPs, reshuffles the Cabinet. Analysts quoted by CNA expect it to last around another year. Election must be held by Feb 2028; Anwar has floated around 31 Aug 2027.</span></div>
+        <div class="prn-adj-row"><span class="prn-adj-seat">2</span><span class="prn-adj-txt"><b>UMNO splits</b> on who accepts government posts. Reports say the King kept existing BN ministers and appointed vice-president Khaled Nordin as deputy PM; whether he accepts is unclear. UMNO's supreme council met on the night of 21 Dec.</span></div>
+        <div class="prn-adj-row"><span class="prn-adj-seat">3</span><span class="prn-adj-txt"><b>Confidence vote or early dissolution.</b> PN and BN want a fresh mandate; PKR's Hassan Karim urges a confidence vote. Dissolution is Anwar's call.</span></div>
+        <div class="prn-adj-row"><span class="prn-adj-seat">4</span><span class="prn-adj-txt"><b>Borneo bloc shifts.</b> Without GPS (23) the government drops to 103 and loses its majority. GPS says it stays; its 77-of-82 Sarawak win on 12 Dec raises its leverage.</span></div>
+        <div class="prn-adj-row"><span class="prn-adj-seat">Watch</span><span class="prn-adj-txt">Khaled's swearing-in (22 Dec) · UMNO supreme council outcome · GPS/GRS statements · Budget 2027 supply votes · Penang (BN says it is withdrawing support from the PH state government) · BN–PN seat-sharing talks (Gerik and other disputed seats).</span></div>
+      </div>
+
+      <div style="font-size:10px;color:var(--text3);line-height:1.6;margin:.75rem 0 1rem">
+        Sources (21 Dec 2026): <a href="https://www.channelnewsasia.com/asia/malaysia-anwar-bn-umno-zahid-government-election-6729256" target="_blank" rel="noopener">CNA</a> · <a href="https://www.straitstimes.com/asia/se-asia/malaysias-bn-withdraws-support-for-pm-anwars-unity-government-cabinet-reps-quit" target="_blank" rel="noopener">Straits Times</a> · <a href="https://www.freemalaysiatoday.com/category/nation/2026/12/21/pn-calls-for-dissolution-of-parliament-after-bn-withdraws-from-govt" target="_blank" rel="noopener">FMT</a> · <a href="https://www.malaysiakini.com/news/916947-agong-perkenan-peletakan-jawatan-zahid-khaled-nordin-tpm-baru" target="_blank" rel="noopener">Malaysiakini</a> · <a href="https://news.theonlinecitizen.com/2026/12/21/muhyiddin-offers-bersatu-support-for-anwar-after-bn-exit-open-to-supply-deal" target="_blank" rel="noopener">The Online Citizen</a>. Not a forecast; no probabilities are assigned.
+      </div>
 
     </div>
   </div>
@@ -2159,6 +2251,26 @@ window.switchTab=function(id,el){
   if(id==='ns9'){}
   if(id==='melaka'){}
   if(id==='sarawak'){}
+  if(id==='federal'&&window.fedInit)window.fedInit();
+};
+
+window.fedInit=function(){
+  var G=126,SIT=218,MAJ=110;
+  var chk=document.querySelectorAll('#fed-checks input'),x=document.getElementById('fed-x');
+  if(!x)return;
+  function calc(){
+    var left=0;chk.forEach(function(c){if(c.checked)left+=+c.dataset.n});
+    var d=+x.value;document.getElementById('fed-xv').textContent=d;
+    var gov=Math.max(0,G-left-d),opp=SIT-gov;
+    var gb=document.getElementById('fed-gbar'),ob=document.getElementById('fed-obar');
+    gb.style.flex=gov;gb.textContent='Gov '+gov;ob.style.flex=opp;ob.textContent='Opp '+opp;
+    var r=document.getElementById('fed-res');
+    if(gov>=MAJ){r.style.color='#16A34A';r.textContent='Government keeps a majority: '+gov+' of '+SIT+' (margin '+(gov-MAJ)+' over 110)'}
+    else if(opp>=MAJ){r.style.color='#EF4444';r.textContent='Opposition side reaches '+opp+' (110 needed) if it acts together: government loses its majority'}
+    else{r.style.color='#D97706';r.textContent='No side reaches 110: government '+gov+', opposition '+opp+' (hung parliament)'}
+  }
+  if(!window._fedBound){chk.forEach(function(c){c.addEventListener('change',calc)});x.addEventListener('input',calc);window._fedBound=true}
+  calc();
 };
 window.mnavSwitch=function(id){
   var matchEl=null;
@@ -2367,6 +2479,7 @@ clickPreset('trend');
       <button class="snav-btn" id="dsnav-analysis" onclick="mnavSwitch('analysis');closeNavDrawer()"><span class="snav-ico">📈</span><span class="snav-lbl">Analysis</span></button>
       <button class="snav-btn" id="dsnav-seats" onclick="mnavSwitch('seats');closeNavDrawer()"><span class="snav-ico">📋</span><span class="snav-lbl">All 222 Seats</span></button>
       <button class="snav-btn" id="dsnav-states" onclick="mnavSwitch('states');closeNavDrawer()"><span class="snav-ico">🗺</span><span class="snav-lbl">By State</span></button>
+      <button class="snav-btn" id="dsnav-federal" onclick="mnavSwitch('federal');closeNavDrawer()"><span class="snav-ico">🏛</span><span class="snav-lbl">Federal Politics</span></button>
       <button class="snav-btn" id="dsnav-controls" onclick="mnavSwitch('controls');closeNavDrawer()"><span class="snav-ico">🎛</span><span class="snav-lbl">Adjust Model</span></button>
       <div class="snav-div"></div>
       <div class="snav-section">PRN 2026</div>
